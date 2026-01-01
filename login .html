@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Login </title>
+</head>
+
+<style>
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+    .container{
+        border-radius:5px;
+        height:200px;
+        width:250px;
+        background-color:tomato;
+        text-align:center;
+        color:white;
+    }
+    input{
+        padding:6px;
+        border:none;
+        margin-bottom:10px;
+        border-radius:5px
+    }
+    .submit{
+        padding:7px 20px;
+        background-color:dodgerblue;
+        border:none;
+        color:white;
+        border-radius:3px;
+        font-size:16px;
+    }
+</style>
+<body>
+   
+    <div class="container" id="loginsection">
+     
+        <h2 class="title">
+            Login
+        </h2>
+        <input type="text" class="username" placeholder="Enter your name ">
+        <button class="submit" onclick="login()">
+            login
+        </button>
+    </div>
+    
+  <div class="container" id="welcome-section" style="display:none">
+      <h2 class="welcomeTitle">welcome </h2>
+       <button class="submit" onclick="logOut()">Logout</button>  
+    </div>
+    
+    <script>
+        
+        window.onload= function(){
+          let user = localStorage.getItem('username');
+          
+          if(user){
+             welcomeSection(user);
+        }
+        
+          }
+          
+        
+        function login(){
+ const user = document.querySelector('.username').value;
+   if(user == ""){
+      alert('please enter name');
+      } localStorage.setItem('username',user);
+     location.reload();
+        }
+        
+       
+  function welcomeSection(name){
+    document.querySelector('#loginsection').style.display='none'; 
+      
+     document.querySelector('#welcome-section').style.display='block'; 
+     
+document.querySelector('.welcomeTitle').innerText=`Welcome ${name}`;
+
+        }  
+        
+        
+        function logOut(){
+            localStorage.removeItem('username');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
